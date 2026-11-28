@@ -2,7 +2,7 @@ extends Node
 signal turn
 signal position_update
 
-var speed: int = 100
+@export var speed: int
 var character_back: float = 0
 var character_peak: float = 0
 
@@ -54,22 +54,48 @@ func state_machine():
 		States.LEFT: 
 			sprite.flip_h = true
 			sprite.play("run")
-			sprite.rotation_degrees = 0
+			create_tween().tween_property(
+					sprite,
+					"rotation_degrees",
+					0,
+					0.1
+				)
 			velocity = Vector2(-1 * speed, 0)
 		States.RIGHT: 
 			sprite.flip_h = false
 			sprite.play("run")
-			sprite.rotation_degrees = 0
+			create_tween().tween_property(
+					sprite,
+					"rotation_degrees",
+					0,
+					0.1
+				)
 			velocity = Vector2(1 * speed, 0)
 		States.UP:
 			sprite.flip_h = false
-			sprite.rotation_degrees = -90
-			sprite.play("run")
+			if player.name == "Player":
+				create_tween().tween_property(
+					sprite,
+					"rotation_degrees",
+					-90,
+					0.1
+				)
+				sprite.play("run")
+			else: 
+				sprite.play("up")
 			velocity = Vector2(0, -1 * speed)
 		States.DOWN:
 			sprite.flip_h = false
-			sprite.rotation_degrees = 90
-			sprite.play("run")
+			if player.name == "Player":
+				create_tween().tween_property(
+					sprite,
+					"rotation_degrees",
+					90,
+					0.1
+				)
+				sprite.play("run")
+			else: 
+				sprite.play("down")
 			velocity = Vector2(0, speed)
 	
 

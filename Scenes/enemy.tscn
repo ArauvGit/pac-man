@@ -32,7 +32,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_e1ltt")
 }],
 "loop": 1,
-"name": &"side",
+"name": &"run",
 "speed": 5.0
 }, {
 "frames": [{
@@ -52,13 +52,24 @@ script = ExtResource("1_iifgy")
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1037389526]
 sprite_frames = SubResource("SpriteFrames_sdnvj")
-animation = &"side"
+animation = &"run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=599037942]
 scale = Vector2(0.7, 0.73)
 shape = SubResource("CircleShape2D_pwjut")
 
-[node name="movement" parent="." unique_id=1216170425 instance=ExtResource("3_3yqyl")]
+[node name="tile collision detector" type="RayCast2D" parent="." unique_id=2087414716]
+target_position = Vector2(16, -8)
+
+[node name="movement" parent="." unique_id=1216170425 node_paths=PackedStringArray("sprite", "tile_collision_detector") instance=ExtResource("3_3yqyl")]
+speed = 90
+sprite = NodePath("../sprite")
+tile_collision_detector = NodePath("../tile collision detector")
 
 [node name="pathfinding" type="Node2D" parent="." unique_id=1164380139]
 script = ExtResource("4_wujgv")
+
+[connection signal="down" from="pathfinding" to="movement" method="down"]
+[connection signal="left" from="pathfinding" to="movement" method="left"]
+[connection signal="right" from="pathfinding" to="movement" method="right"]
+[connection signal="up" from="pathfinding" to="movement" method="up"]

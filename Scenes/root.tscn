@@ -72,9 +72,6 @@ sources/0 = SubResource("TileSetAtlasSource_dun2r")
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_sdnvj"]
 normal = Vector2(1, 0)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sdnvj"]
-size = Vector2(32, 6)
-
 [node name="root" type="Node2D" unique_id=1689654208]
 
 [node name="Environments" type="Node2D" parent="." unique_id=421022010]
@@ -124,22 +121,9 @@ rotation = -1.5707964
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/down" unique_id=1523827347]
 shape = SubResource("WorldBoundaryShape2D_sdnvj")
 
-[node name="enemy" type="StaticBody2D" parent="Boundaries" unique_id=1106940812]
-collision_mask = 2
-
-[node name="ColorRect" type="ColorRect" parent="Boundaries/enemy" unique_id=271742547]
-offset_left = -16.0
-offset_top = -57.0
-offset_right = 16.0
-offset_bottom = -51.0
-color = Color(1, 0.33999997, 0.33999997, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/enemy" unique_id=49861035]
-position = Vector2(0, -54)
-shape = SubResource("RectangleShape2D_sdnvj")
-
 [node name="Player" parent="." unique_id=364220023 node_paths=PackedStringArray("environment_tiles", "collect_tiles") instance=ExtResource("1_i04dx")]
 position = Vector2(-312, -24)
+collision_layer = 2
 environment_tiles = NodePath("../Environments/environment")
 collect_tiles = NodePath("../Environments/collectables")
 
@@ -165,6 +149,7 @@ volume_db = -4.53
 
 [node name="Enemy" parent="." unique_id=27937475 node_paths=PackedStringArray("environment_tiles", "player") instance=ExtResource("6_ckhy6")]
 position = Vector2(0, -27)
+collision_layer = 2
 environment_tiles = NodePath("../Environments/environment")
 player = NodePath("../Player")
 

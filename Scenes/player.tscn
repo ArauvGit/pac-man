@@ -69,6 +69,7 @@ shape = SubResource("CircleShape2D_sdnvj")
 target_position = Vector2(16, -8)
 
 [node name="movement" parent="." unique_id=1216170425 node_paths=PackedStringArray("sprite", "tile_collision_detector") instance=ExtResource("3_fkybt")]
+speed = 100
 sprite = NodePath("../AnimatedSprite2D")
 tile_collision_detector = NodePath("../tile collision detector")
 
