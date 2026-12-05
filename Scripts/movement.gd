@@ -2,11 +2,15 @@ extends Node
 signal turn
 signal position_update
 
-@export var speed: int
+
 var character_back: float = 0
 var character_peak: float = 0
 
 @onready var player: CharacterBody2D = get_parent()
+
+@onready var speed: int = player.speed
+@onready var maximum_speed: int = player.max_speed
+
 @onready var tiles: TileMapLayer = player.environment_tiles
 
 @export var sprite: AnimatedSprite2D  
@@ -22,8 +26,15 @@ enum States {
 	DOWN
 }
 var state = States.LEFT
+func _ready() -> void:
+	while speed < maximum_speed: 
+		speed *= 1.1 
+		await get_tree().create_timer(1).timeout
+
 
 func _physics_process(delta: float) -> void:
+	if speed > maximum_speed: 
+		speed = maximum_speed
 	character_back = -8 * player.velocity.normalized().x
 	character_peak = -8 * player.velocity.normalized().y
 	if collision_test_running: 
@@ -36,9 +47,7 @@ func _physics_process(delta: float) -> void:
 func snap_tile(): 
 	var tile = tiles.local_to_map(tiles.to_local(player.global_position) + Vector2(3,3)* player.velocity.normalized())
 	var tile_global_pos = tiles.to_global(tiles.map_to_local(tile))
-	while player.global_position != tile_global_pos: 
-		player.global_position.x = move_toward(player.global_position.x, tile_global_pos.x, 0.017)
-		player.global_position.y = move_toward(player.global_position.y, tile_global_pos.y, 0.017)
+	player.global_position = tile_global_pos
 
 
 		
@@ -62,8 +71,8 @@ func state_machine():
 				)
 			velocity = Vector2(-1 * speed, 0)
 		States.RIGHT: 
-			sprite.flip_h = false
 			sprite.play("run")
+			sprite.flip_h = false
 			create_tween().tween_property(
 					sprite,
 					"rotation_degrees",

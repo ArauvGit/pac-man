@@ -2,9 +2,42 @@
 
 [ext_resource type="Texture2D" uid="uid://brc61gd0ebmp7" path="res://Sprites/pac man.png" id="1_onrkg"]
 [ext_resource type="Script" uid="uid://cgip033fhd6vr" path="res://Scripts/player.gd" id="1_vgqql"]
+[ext_resource type="Texture2D" uid="uid://dm3ie2sun3lhf" path="res://Sprites/pac man death.png" id="2_3smsa"]
 [ext_resource type="PackedScene" uid="uid://dic8vaunktw10" path="res://Scenes/movement.tscn" id="3_fkybt"]
 [ext_resource type="Script" uid="uid://cv52m3hyoh5v7" path="res://Scripts/collection.gd" id="3_vgqql"]
 [ext_resource type="Script" uid="uid://dx8dabhlpxh8h" path="res://Scripts/input.gd" id="5_fkybt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ek2"]
+atlas = ExtResource("2_3smsa")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tx1dd"]
+atlas = ExtResource("2_3smsa")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gymyn"]
+atlas = ExtResource("2_3smsa")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pu2lt"]
+atlas = ExtResource("2_3smsa")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukyrk"]
+atlas = ExtResource("2_3smsa")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dp3o"]
+atlas = ExtResource("2_3smsa")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4iuc"]
+atlas = ExtResource("2_3smsa")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd4e3"]
+atlas = ExtResource("2_3smsa")
+region = Rect2(112, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
 atlas = ExtResource("1_onrkg")
@@ -24,6 +57,35 @@ region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sdnvj"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ek2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tx1dd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gymyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pu2lt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukyrk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dp3o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4iuc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd4e3")
+}],
+"loop": 1,
+"name": &"die",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hqtel")
@@ -51,16 +113,17 @@ radius = 7.0
 [node name="Player" type="CharacterBody2D" unique_id=364220023]
 script = ExtResource("1_vgqql")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1972017683]
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1972017683]
 sprite_frames = SubResource("SpriteFrames_sdnvj")
-animation = &"run"
+animation = &"die"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=720144703]
+[node name="collider" type="CollisionShape2D" parent="." unique_id=720144703]
 scale = Vector2(0.7, 0.73)
 shape = SubResource("CircleShape2D_b68tq")
 
 [node name="enemy detector" type="Area2D" parent="." unique_id=190534861]
-collision_mask = 2
+collision_layer = 8
+collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy detector" unique_id=1916609043]
 shape = SubResource("CircleShape2D_sdnvj")
@@ -69,8 +132,7 @@ shape = SubResource("CircleShape2D_sdnvj")
 target_position = Vector2(16, -8)
 
 [node name="movement" parent="." unique_id=1216170425 node_paths=PackedStringArray("sprite", "tile_collision_detector") instance=ExtResource("3_fkybt")]
-speed = 100
-sprite = NodePath("../AnimatedSprite2D")
+sprite = NodePath("../sprite")
 tile_collision_detector = NodePath("../tile collision detector")
 
 [node name="collecting" type="Node" parent="." unique_id=582205395 node_paths=PackedStringArray("detector")]

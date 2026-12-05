@@ -16,4 +16,6 @@ func gain_points():
 		if tile_data:
 			if tile_data.get_custom_data("Points"): 
 				player.update_score.emit(tile_data.get_custom_data("Points"))
-				tiles.erase_cell(tile_pos)
+				tiles.erase_cell(tile_pos) 
+			if tile_data.get_custom_data("Scatter"): 
+				player.scatter.emit()
